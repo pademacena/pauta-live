@@ -79,6 +79,8 @@ final class Nivel: ObservableObject {
     @Published var tipo = Modelo.salvo("tipo", "") { didSet { guardar("tipo", tipo); aquecer() } }
     @Published var automatico = Modelo.salvo("auto", "sim") == "sim" { didSet { guardar("auto", automatico ? "sim" : "nao") } }
     @Published var microfone = Modelo.salvo("mic", "nao") == "sim" { didSet { guardar("mic", microfone ? "sim" : "nao"); if ouvindo { Task { await alternarMicrofone() } } } }
+    /// Tira as janelas da Pauta de gravações e de compartilhamento de tela; a pessoa continua vendo.
+    @Published var oculta = Modelo.salvo("oculta", "nao") == "sim" { didSet { guardar("oculta", oculta ? "sim" : "nao") } }
     @Published var contexto = Modelo.salvo("nota", "") { didSet { guardar("nota", contexto); aquecer() } }
 
     private let ia = IA(), sistema = AudioSistema(), mic = Microfone()

@@ -61,7 +61,7 @@ A assinatura é local, para uso no seu próprio Mac. O app não é notarizado; n
 
 - Termos técnicos em inglês falados no meio do português costumam ser transcritos errado.
 - Com o microfone ligado e sem fone, a voz dos outros é ouvida duas vezes.
-- As janelas podem aparecer se você compartilhar a tela inteira.
+- As janelas aparecem quando você compartilha a tela inteira, a não ser que você ligue "Ocultar a Pauta ao compartilhar a tela". Depende do macOS e do app de chamada, então teste antes. O ícone na barra de menus continua visível.
 - Os plugins só funcionam com comandos do Claude Code.
 - Modelos locais com pouca memória de contexto podem cortar resumos longos.
 

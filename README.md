@@ -61,7 +61,7 @@ The build is signed locally, for use on your own Mac. It is not notarized, so do
 
 - Technical English words spoken inside another language are often transcribed wrong.
 - With your microphone on and no headphones, other voices are heard twice.
-- The windows can be visible if you share your whole screen.
+- The windows are visible when you share your whole screen, unless you turn on "Hide Pauta when sharing the screen". It depends on macOS and on the call app, so test it first. The menu bar icon stays visible.
 - Plugins only work with Claude Code commands.
 - Local models with a small context window may cut long summaries.
 

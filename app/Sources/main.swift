@@ -22,14 +22,14 @@ final class Hospedeira: NSHostingView<AnyView> { override func acceptsFirstMouse
 
 @MainActor final class App: NSObject, NSApplicationDelegate {
     let m = Modelo()
-    var paineis: [String: Painel] = [:], item: NSStatusItem!, ajustes: NSWindow!, comeco: NSWindow!, novos: AnyCancellable?, idioma: AnyCancellable?, escondidos: [Painel] = []
+    var paineis: [String: Painel] = [:], item: NSStatusItem!, ajustes: NSWindow!, comeco: NSWindow!, novos: AnyCancellable?, idioma: AnyCancellable?, sigilo: AnyCancellable?, escondidos: [Painel] = []
     static var unico: App!
 
     func applicationDidFinishLaunching(_ n: Notification) {
         Self.unico = self
         let tela = NSScreen.screens.first ?? NSScreen.main!, t = tela.visibleFrame
         let abrir: (String) -> Void = { [weak self] in self?.abrir($0) }
-        paineis["sessao"] = Painel("sessao", NSRect(x: t.minX + 24, y: t.maxY - 500, width: 520, height: 480), redimensiona: true, Sessao(m: m, abrir: abrir))
+        paineis["sessao"] = Painel("sessao", NSRect(x: t.minX + 24, y: t.maxY - 500, width: 540, height: 480), redimensiona: true, Sessao(m: m, abrir: abrir))
         paineis["bolha"] = Painel("bolha", NSRect(x: t.minX + 24, y: t.minY + 24, width: 52, height: 52), redimensiona: false, Bolha(m: m) { abrir("sessao") })
         let r = Painel("resposta", NSRect(x: tela.frame.midX - 320, y: tela.frame.maxY - 200, width: 640, height: 200), redimensiona: false, fixo: true, Resposta(m: m, entalhe: tela.safeAreaInsets.top, abrir: abrir) { [weak self] s in
             // Cresce para baixo, sempre presa ao topo da tela.
@@ -47,6 +47,11 @@ final class Hospedeira: NSHostingView<AnyView> { override func acceptsFirstMouse
         if UserDefaults.standard.string(forKey: "foto") != nil { (Array(paineis.values) as [NSWindow] + [ajustes!, comeco!]).forEach { $0.alphaValue = 0; $0.ignoresMouseEvents = true }; ajustes.orderFrontRegardless(); comeco.orderFrontRegardless() }
         item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
         item.button?.image = NSImage(systemSymbolName: "captions.bubble", accessibilityDescription: "Pauta")
+        // Menus, dicas e seletores de arquivo são janelas à parte: são marcados assim que surgem.
+        sigilo = m.$oculta.sink { [weak self] _ in DispatchQueue.main.async { self?.ocultar() } }
+        for n in [NSWindow.didUpdateNotification, NSWindow.didChangeOcclusionStateNotification, NSMenu.didBeginTrackingNotification] {
+            NotificationCenter.default.addObserver(forName: n, object: nil, queue: nil) { [weak self] _ in MainActor.assumeIsolated { self?.ocultar() } }
+        }
         // O idioma pode mudar com o app aberto.
         idioma = m.$lingua.sink { [weak self] _ in DispatchQueue.main.async { self?.menus() } }
 
@@ -63,6 +68,7 @@ final class Hospedeira: NSHostingView<AnyView> { override func acceptsFirstMouse
         j.titleVisibility = .hidden; j.titlebarAppearsTransparent = true; j.isReleasedWhenClosed = false
         j.appearance = NSAppearance(named: .darkAqua); j.contentView = NSHostingView(rootView: v); j.level = .floating; j.center(); return j
     }
+    private func ocultar() { let t: NSWindow.SharingType = m.oculta ? .none : .readOnly; for j in NSApp.windows where j.sharingType != t { j.sharingType = t } }
     private func menus() {
         ajustes.title = L("Ajustes da Pauta", "Pauta Settings"); comeco.title = "Pauta"
         let menu = NSMenu()

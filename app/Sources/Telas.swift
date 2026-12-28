@@ -70,7 +70,7 @@ struct Sessao: View {
             topo; Divider().opacity(0.5)
             Group { switch aba { case .conversa: conversa; case .perguntar: perguntar; case .resumo: resumo } }.frame(maxWidth: .infinity, maxHeight: .infinity)
             avisos; Divider().opacity(0.5); base
-        }.frame(minWidth: 500, maxWidth: .infinity, minHeight: 360, maxHeight: .infinity)
+        }.frame(minWidth: 540, maxWidth: .infinity, minHeight: 360, maxHeight: .infinity)
         .modifier(Moldura(forma: .rect(cornerRadius: 18, style: .continuous)))
         .translationTask(m.configTraducao) { await m.baixarTraducao($0) }
     }
@@ -88,6 +88,7 @@ struct Sessao: View {
             Button { m.automatico.toggle() } label: { HStack(spacing: 4) { Image(systemName: "sparkles"); Text(m.pensando ? L("Pensando", "Thinking") : m.automatico ? "Auto" : "Manual") }.font(.system(size: 12, weight: .medium)).padding(.horizontal, 10).frame(height: 26)
                 .foregroundStyle(m.automatico ? menta : Color.baixo).background(m.automatico ? menta.opacity(0.14) : .white.opacity(0.06), in: .capsule).contentShape(.capsule) }
                 .buttonStyle(.plain).fixedSize().help(m.automatico ? L("Responde sozinha quando perguntarem. Clique para responder só quando você pedir", "Answers on its own when someone asks. Click to answer only when you ask") : L("Responde só quando você pedir. Clique para responder sozinha", "Answers only when you ask. Click to answer on its own"))
+            Icone(m.oculta ? "eye.slash.fill" : "eye", m.oculta ? L("Oculta para quem vê sua tela compartilhada. Clique para mostrar", "Hidden from people watching your shared screen. Click to show") : L("Aparece quando você compartilha a tela. Clique para ocultar", "Visible when you share your screen. Click to hide")) { m.oculta.toggle() }.foregroundStyle(m.oculta ? menta : .white)
             Icone("gearshape", L("Ajustes", "Settings")) { abrir("ajustes") }
             Icone("minus", L("Minimizar", "Minimize")) { abrir("bolha") }
         }.padding(.horizontal, 10).padding(.vertical, 8)
@@ -475,11 +476,12 @@ struct Ajustes: View {
         ForEach([(L("Sugerir uma resposta", "Suggest an answer"), "⌃⌥R"), (L("Explicar o que estão dizendo", "Explain what they are saying"), "⌃⌥E"), (L("Mostrar ou esconder a Pauta", "Show or hide Pauta"), "⌃⌥P")], id: \.1) { a in HStack { Text(a.0); Spacer(); Text(a.1).font(.system(size: 13, weight: .medium)).padding(.horizontal, 9).padding(.vertical, 4).background(.white.opacity(0.1), in: .rect(cornerRadius: 6)) } }
     }
     @ViewBuilder var privacidade: some View {
+        Toggle(L("Ocultar a Pauta ao compartilhar a tela", "Hide Pauta when sharing the screen"), isOn: $m.oculta)
+        texto(L("Você continua vendo as janelas; quem recebe a sua tela, não. O ícone na barra de menus continua visível. Teste antes no seu app de chamada.", "You still see the windows; people watching your screen do not. The menu bar icon stays visible. Test it first in your call app."))
         Text(L("O áudio não é gravado. A transcrição e a tradução acontecem neste Mac.", "Audio is not recorded. Transcription and translation happen on this Mac."))
         Text(L("Quando você pede ajuda, ou quando a resposta automática está ligada, o texto da conversa vai para a conta escolhida.", "When you ask for help, or when automatic answers are on, the conversation text goes to the account you chose."))
         Text(L("Se faltar informação, a Pauta pesquisa nos plugins ligados, só para leitura.", "If information is missing, Pauta searches the enabled plugins, read-only."))
         Text(L("Em conversa de empresa, só as contas marcadas como “Pode receber empresa” recebem o texto.", "In work conversations, only accounts marked “May receive work” get the text."))
         Text(L("Avise as pessoas antes de transcrever a conversa e siga a lei do lugar e as regras da sua empresa.", "Tell people before you transcribe a conversation, and follow local law and your company's rules."))
-        Text(L("As janelas podem aparecer se você compartilhar a tela inteira.", "The windows may be visible if you share your entire screen."))
     }
 }
