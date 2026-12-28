@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pauta: ajuda ao vivo nas suas chamadas, no macOS</title>
+<meta name="description" content="App de código aberto para macOS que legenda e traduz as chamadas no seu Mac e sugere o que dizer, usando a sua própria conta de IA.">
+<link rel="canonical" href="https://pademacena.github.io/pauta-live/pt/">
+<link rel="alternate" hreflang="en" href="https://pademacena.github.io/pauta-live/"><link rel="alternate" hreflang="pt-BR" href="https://pademacena.github.io/pauta-live/pt/"><link rel="alternate" hreflang="x-default" href="https://pademacena.github.io/pauta-live/">
+<meta property="og:title" content="Pauta: ajuda ao vivo nas suas chamadas, no macOS"><meta property="og:description" content="App de código aberto para macOS que legenda e traduz as chamadas no seu Mac e sugere o que dizer, usando a sua própria conta de IA."><meta property="og:type" content="website"><meta property="og:url" content="https://pademacena.github.io/pauta-live/pt/"><meta property="og:image" content="https://pademacena.github.io/pauta-live/img/answer-pt.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%235cdbad'/%3E%3Cpath d='M8 13h10M8 19h16' stroke='%23081f17' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body><div class="wrap">
+<header><b>Pauta</b><nav><a href="../" lang="en">English</a><a href="https://github.com/pademacena/pauta-live">GitHub</a></nav></header>
+<main>
+<h1>Saiba o que dizer enquanto a chamada ainda está acontecendo</h1>
+<p class="lead">A Pauta flutua por cima da chamada. Ela legenda o que as pessoas falam, traduz e sugere uma resposta quando alguém faz uma pergunta.</p>
+<div class="go"><a class="btn" href="#install">Instalar pelo código</a><span class="req">macOS 26 em Apple Silicon. Grátis e de código aberto.</span></div>
+<div class="stage"><img class="answer" src="../img/answer-pt.png" width="1280" height="462" alt="Janela de resposta da Pauta com uma sugestão em inglês e a tradução em português"><img class="session" src="../img/session-pt.png" width="1040" height="960" alt="Janela de conversa da Pauta com legendas traduzidas"></div>
+<section><h2>O que ela faz durante a chamada</h2><div class="two"><div><h3>Legenda e tradução</h3><p>Ouve inglês, espanhol, francês ou português e mostra em português ou inglês enquanto as pessoas falam. Funciona com qualquer app que toque som.</p></div><div><h3>Responde sem clique</h3><p>Depois de uma pausa, a Pauta decide se alguém precisa de resposta. Conversa solta fica sem resposta. Dá para desligar.</p></div><div><h3>Explica os termos</h3><p>Aperte ⌃⌥E para ver do que estão falando e o que as siglas significam.</p></div><div><h3>Usa suas notas e plugins</h3><p>Adicione um arquivo de notas ou deixe a Pauta pesquisar nos plugins que você já tem no Claude Code, só para leitura.</p></div></div></section>
+<section><h2>Você escolhe quem responde</h2><p>A Pauta não tem servidor nem conta própria. Ela fala direto com a opção que você escolher.</p><div class="scroll"><table><thead><tr><th scope="col">Opção</th><th scope="col">O que precisa</th><th scope="col">Para onde vai o texto</th></tr></thead><tbody><tr><th scope="row">Ollama</th><td>Ollama aberto com um modelo</td><td>Fica no seu Mac com um modelo local</td></tr><tr><th scope="row">Claude API</th><td>Uma chave de API da Anthropic</td><td>Anthropic</td></tr><tr><th scope="row">OpenAI API</th><td>Uma chave de API da OpenAI</td><td>OpenAI</td></tr><tr><th scope="row">Outra API</th><td>Um endereço compatível com OpenAI</td><td>O servidor que você escolher</td></tr><tr><th scope="row">Comando do Terminal</th><td>Claude Code ou Codex já com login</td><td>Anthropic ou OpenAI</td></tr></tbody></table></div></section>
+<section><h2>O que fica e o que sai</h2><div class="two"><div><h3>Fica no seu Mac</h3><p>Áudio, transcrição e tradução. O áudio nunca é gravado em disco. As chaves de API ficam nas Chaves do macOS.</p></div><div><h3>Sai do seu Mac</h3><p>O texto da conversa e as notas que você selecionou, enviados à conta escolhida quando a Pauta responde, explica, pesquisa ou resume.</p></div></div><div class="note"><h3>Avise as pessoas antes</h3><p>Muitos lugares exigem consentimento para transcrever uma conversa. Avise quem participa e siga as regras da sua empresa.</p></div></section>
+<section id="install"><h2>Instalar</h2><p>Ainda não há um download pronto. Compilar leva um comando e precisa só das Command Line Tools (<code>xcode-select --install</code>).</p><pre><code>git clone https://github.com/pademacena/pauta-live.git
+cd pauta-live
+./app/build.sh
+open app/build/Pauta.app</code></pre><p>Na primeira abertura, escolha o idioma e a conta. O macOS pede permissão para captar o áudio.</p></section>
+<section><h2>Limites conhecidos</h2><div class="two"><div><h3>Idiomas misturados</h3><p>Termos técnicos em inglês falados no meio do português costumam ser transcritos errado.</p></div><div><h3>Fone de ouvido</h3><p>Com o microfone ligado e sem fone, a voz dos outros é ouvida duas vezes.</p></div><div><h3>Compartilhar tela</h3><p>As janelas podem aparecer se você compartilhar a tela inteira.</p></div><div><h3>Plugins</h3><p>Só funcionam com comandos do Claude Code, não com contas de API nem com o Codex.</p></div></div></section>
+</main>
+<footer>Licença Apache 2.0. <a href="https://github.com/pademacena/pauta-live">Código no GitHub</a>. Sem vínculo com Anthropic, OpenAI ou Ollama.</footer>
+</div></body></html>

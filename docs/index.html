@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pauta: live help during your calls, on macOS</title>
+<meta name="description" content="Open source macOS app that captions and translates your calls on your Mac and suggests what to say, using your own AI account.">
+<link rel="canonical" href="https://pademacena.github.io/pauta-live/">
+<link rel="alternate" hreflang="en" href="https://pademacena.github.io/pauta-live/"><link rel="alternate" hreflang="pt-BR" href="https://pademacena.github.io/pauta-live/pt/"><link rel="alternate" hreflang="x-default" href="https://pademacena.github.io/pauta-live/">
+<meta property="og:title" content="Pauta: live help during your calls, on macOS"><meta property="og:description" content="Open source macOS app that captions and translates your calls on your Mac and suggests what to say, using your own AI account."><meta property="og:type" content="website"><meta property="og:url" content="https://pademacena.github.io/pauta-live/"><meta property="og:image" content="https://pademacena.github.io/pauta-live/img/answer-en.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%235cdbad'/%3E%3Cpath d='M8 13h10M8 19h16' stroke='%23081f17' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body><div class="wrap">
+<header><b>Pauta</b><nav><a href="pt/" lang="pt-BR">Português</a><a href="https://github.com/pademacena/pauta-live">GitHub</a></nav></header>
+<main>
+<h1>Know what to say while the call is still going</h1>
+<p class="lead">Pauta floats over your call. It captions what people say, translates it, and suggests an answer when someone asks a question.</p>
+<div class="go"><a class="btn" href="#install">Install from source</a><span class="req">macOS 26 on Apple Silicon. Free and open source.</span></div>
+<div class="stage"><img class="answer" src="img/answer-en.png" width="1280" height="536" alt="Pauta answer window with a suggested reply in Portuguese and its English translation"><img class="session" src="img/session-en.png" width="1040" height="960" alt="Pauta conversation window with translated captions"></div>
+<section><h2>What it does during a call</h2><div class="two"><div><h3>Captions and translation</h3><p>Listens to English, Spanish, French or Portuguese and shows it in English or Portuguese as people talk. Works with any app that plays sound.</p></div><div><h3>Answers without a click</h3><p>After a pause, Pauta decides whether someone needs an answer. Small talk gets no reply. You can turn this off.</p></div><div><h3>Explains the jargon</h3><p>Press ⌃⌥E to see what they are talking about and what the acronyms mean.</p></div><div><h3>Uses your notes and plugins</h3><p>Add a notes file, or let Pauta search the plugins you already have in Claude Code, read-only.</p></div></div></section>
+<section><h2>You choose who answers</h2><p>Pauta has no servers and no account of its own. It talks directly to the one you pick.</p><div class="scroll"><table><thead><tr><th scope="col">Option</th><th scope="col">What you need</th><th scope="col">Where the text goes</th></tr></thead><tbody><tr><th scope="row">Ollama</th><td>Ollama running with a model</td><td>Stays on your Mac with a local model</td></tr><tr><th scope="row">Claude API</th><td>An Anthropic API key</td><td>Anthropic</td></tr><tr><th scope="row">OpenAI API</th><td>An OpenAI API key</td><td>OpenAI</td></tr><tr><th scope="row">Other API</th><td>An OpenAI-compatible address</td><td>The server you choose</td></tr><tr><th scope="row">Terminal command</th><td>Claude Code or Codex, already signed in</td><td>Anthropic or OpenAI</td></tr></tbody></table></div></section>
+<section><h2>What stays and what leaves</h2><div class="two"><div><h3>Stays on your Mac</h3><p>Audio, transcription and translation. Audio is never written to disk. API keys are stored in the macOS Keychain.</p></div><div><h3>Leaves your Mac</h3><p>The conversation text and any notes you selected, sent to the account you chose when Pauta answers, explains, searches or summarizes.</p></div></div><div class="note"><h3>Tell people first</h3><p>Many places require consent before a conversation is transcribed. Let people know, and follow your company’s rules.</p></div></section>
+<section id="install"><h2>Install</h2><p>There is no ready-made download yet. Building takes one command and needs only the Command Line Tools (<code>xcode-select --install</code>).</p><pre><code>git clone https://github.com/pademacena/pauta-live.git
+cd pauta-live
+./app/build.sh
+open app/build/Pauta.app</code></pre><p>On first launch, choose your language and account. macOS asks for permission to capture audio.</p></section>
+<section><h2>Known limits</h2><div class="two"><div><h3>Mixed languages</h3><p>Technical English words spoken inside another language are often transcribed wrong.</p></div><div><h3>Headphones</h3><p>With your microphone on and no headphones, other voices are heard twice.</p></div><div><h3>Screen sharing</h3><p>The windows can be visible if you share your whole screen.</p></div><div><h3>Plugins</h3><p>They only work with Claude Code commands, not with API accounts or Codex.</p></div></div></section>
+</main>
+<footer>Apache 2.0 license. <a href="https://github.com/pademacena/pauta-live">Source code on GitHub</a>. Not affiliated with Anthropic, OpenAI or Ollama.</footer>
+</div></body></html>
