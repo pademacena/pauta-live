@@ -23,7 +23,8 @@
 <section id="install"><h2>Instalar</h2><p>Ainda não há um download pronto. Compilar leva um comando e precisa só das Command Line Tools (<code>xcode-select --install</code>).</p><pre><code>git clone https://github.com/pademacena/pauta-live.git
 cd pauta-live
 ./app/build.sh
-open app/build/Pauta.app</code></pre><p>Na primeira abertura, escolha o idioma e a conta. O macOS pede permissão para captar o áudio.</p></section>
+cp -R app/build/Pauta.app /Applications/
+open /Applications/Pauta.app</code></pre><p>Na primeira abertura, escolha o idioma e a conta. O macOS pede permissão para captar o áudio. <a href="https://github.com/pademacena/pauta-live/blob/main/README.pt-BR.md#compilar-e-instalar">Guia completo de instalação, atualização e problemas comuns</a>.</p></section>
 <section><h2>Limites conhecidos</h2><div class="two"><div><h3>Idiomas misturados</h3><p>Termos técnicos em inglês falados no meio do português costumam ser transcritos errado.</p></div><div><h3>Fone de ouvido</h3><p>Com o microfone ligado e sem fone, a voz dos outros é ouvida duas vezes.</p></div><div><h3>Compartilhar tela</h3><p>Dá para ocultar as janelas quando você compartilha a tela. Teste antes no seu app de chamada; o ícone na barra de menus continua visível.</p></div><div><h3>Plugins</h3><p>Só funcionam com comandos do Claude Code, não com contas de API nem com o Codex.</p></div></div></section>
 </main>
 <footer>Licença Apache 2.0. <a href="https://github.com/pademacena/pauta-live">Código no GitHub</a>. Sem vínculo com Anthropic, OpenAI ou Ollama.</footer>

@@ -29,12 +29,77 @@ Live help during your calls, on macOS. Pauta floats over the call, captions what
 
 For terminal commands, Pauta runs the official program on your Mac and never reads its credentials. Check that your plan's terms allow this use. An API key or a local model avoids the question.
 
-## Install
+## Build and install
 
-    git clone https://github.com/pademacena/pauta-live.git
-    cd pauta-live
-    ./app/build.sh
-    open app/build/Pauta.app
+There is no ready-made download: you build the app on your Mac, with one command.
+
+**1. Check your tools.** You need the Command Line Tools with the macOS 26 SDK or later:
+
+```sh
+xcode-select --install       # skip if already installed
+xcrun --show-sdk-version     # must print 26 or higher
+```
+
+If it prints a lower number, update the Command Line Tools in System Settings > General > Software Update.
+
+**2. Download and build:**
+
+```sh
+git clone https://github.com/pademacena/pauta-live.git
+cd pauta-live
+./app/build.sh
+```
+
+It ends with `Ready:` and the path of the app, `app/build/Pauta.app`.
+
+**3. Install and open:**
+
+```sh
+cp -R app/build/Pauta.app /Applications/
+open /Applications/Pauta.app
+```
+
+**4. First launch.** Choose your language, the language they speak and the account that answers. Pauta has no Dock icon: look for the caption bubble in the menu bar.
+
+**5. Allow audio.** Press **Listen** and accept the macOS requests. If captions do not show up, check System Settings > Privacy & Security:
+
+- **Screen & System Audio Recording**, to hear the call
+- **Microphone**, only if you also want your own voice
+
+The first time you use a language, macOS downloads its speech and translation files.
+
+### Update
+
+Quit Pauta from the menu bar icon, then run this in the `pauta-live` folder:
+
+```sh
+git pull
+./app/build.sh
+rm -rf /Applications/Pauta.app
+cp -R app/build/Pauta.app /Applications/
+open /Applications/Pauta.app
+```
+
+Your settings and keys are kept.
+
+### Uninstall
+
+First remove any API accounts in Settings > Accounts, which deletes their keys from the Keychain. Then quit Pauta and run:
+
+```sh
+rm -rf /Applications/Pauta.app
+defaults delete com.opaulodev.pauta
+rm -f ~/Library/Logs/Pauta.log
+```
+
+### Common problems
+
+| Problem | What to do |
+| --- | --- |
+| `swiftc: command not found` or an SDK error | Install or update the Command Line Tools (step 1) |
+| "No sound coming in" | Allow Pauta in Screen & System Audio Recording, then quit and open it again |
+| `claude` or `codex` is not signed in | Run `claude auth login` or `codex login` in Terminal |
+| Ollama is not running | Open Ollama and download a model with `ollama pull <model>` |
 
 The build is signed locally, for use on your own Mac. It is not notarized, so do not redistribute the built app.
 

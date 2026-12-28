@@ -23,7 +23,8 @@
 <section id="install"><h2>Install</h2><p>There is no ready-made download yet. Building takes one command and needs only the Command Line Tools (<code>xcode-select --install</code>).</p><pre><code>git clone https://github.com/pademacena/pauta-live.git
 cd pauta-live
 ./app/build.sh
-open app/build/Pauta.app</code></pre><p>On first launch, choose your language and account. macOS asks for permission to capture audio.</p></section>
+cp -R app/build/Pauta.app /Applications/
+open /Applications/Pauta.app</code></pre><p>On first launch, choose your language and account. macOS asks for permission to capture audio. <a href="https://github.com/pademacena/pauta-live#build-and-install">Full install guide, updates and common problems</a>.</p></section>
 <section><h2>Known limits</h2><div class="two"><div><h3>Mixed languages</h3><p>Technical English words spoken inside another language are often transcribed wrong.</p></div><div><h3>Headphones</h3><p>With your microphone on and no headphones, other voices are heard twice.</p></div><div><h3>Screen sharing</h3><p>You can hide the windows when you share your screen. Test it first in your call app; the menu bar icon stays visible.</p></div><div><h3>Plugins</h3><p>They only work with Claude Code commands, not with API accounts or Codex.</p></div></div></section>
 </main>
 <footer>Apache 2.0 license. <a href="https://github.com/pademacena/pauta-live">Source code on GitHub</a>. Not affiliated with Anthropic, OpenAI or Ollama.</footer>
